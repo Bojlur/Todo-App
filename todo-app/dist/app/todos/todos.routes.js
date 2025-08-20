@@ -47,7 +47,7 @@ exports.todosRouter.get("/:id", (req, res) => __awaiter(void 0, void 0, void 0, 
 }));
 exports.todosRouter.put("/update-todo/:id", (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     const id = req.params.id;
-    const db = yield mongodb_1.client.db("todoDB");
+    const db = yield mongodb_1.client.db("todosDB");
     const collection = yield db.collection("todos");
     const { title, description, priority, isCompleted } = req.body;
     const filter = { _id: new mongodb_2.ObjectId(id) };
@@ -61,7 +61,7 @@ exports.todosRouter.put("/update-todo/:id", (req, res) => __awaiter(void 0, void
 }));
 exports.todosRouter.delete("/delete-todo/:id", (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     const id = req.params.id;
-    const db = yield mongodb_1.client.db("todoDB");
+    const db = yield mongodb_1.client.db("todosDB");
     const collection = yield db.collection("todos");
     yield collection.deleteOne({ _id: new mongodb_2.ObjectId(id) });
     res.json({

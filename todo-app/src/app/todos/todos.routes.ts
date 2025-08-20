@@ -43,7 +43,7 @@ todosRouter.get("/:id", async(req: Request, res: Response) => {
 
 todosRouter.put("/update-todo/:id", async(req: Request, res: Response) => {
      const id = req.params.id;
-    const db = await client.db("todoDB");
+    const db = await client.db("todosDB");
     const collection = await db.collection("todos");
     const { title, description, priority, isCompleted} = req.body;
     const filter = {_id: new ObjectId(id) };
@@ -58,7 +58,7 @@ todosRouter.put("/update-todo/:id", async(req: Request, res: Response) => {
 
 todosRouter.delete("/delete-todo/:id", async(req: Request, res: Response) => {
     const id = req.params.id;
-    const db = await client.db("todoDB");
+    const db = await client.db("todosDB");
     const collection = await db.collection("todos");
     await collection.deleteOne({ _id: new ObjectId(id) });
     res.json({
